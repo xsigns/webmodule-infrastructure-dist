@@ -1,0 +1,32 @@
+<mjml>
+    <mj-body>
+        <mj-wrapper>
+            <mj-hero background-color="#e43e53" padding="20px">
+                <mj-text color="#ffffff" font-size="30px" font-weight="bold" align="center">Message From Owner</mj-text>
+            </mj-hero>
+        </mj-wrapper>
+        <mj-section>
+            <mj-column>
+                <mj-text>The Owner <strong>{{fullname}}</strong> has sent a Message</mj-text>
+
+                <mj-divider border-width="3px" border-color="#e43e58"/>
+                <mj-text font-style="italic">{{message}}</mj-text>
+                <mj-divider border-width="3px" border-color="#e43e58"/>
+
+                <mj-text>
+                    <strong>Owner Infos</strong> <br/> <br/>
+                    <strong>OwnerId:</strong> {{ownerId}}<br/>
+                    <strong>Firstname:</strong> {{firstname}}<br/>
+                    <strong>Lastname:</strong> {{lastname}}<br/>
+                    <strong>Username:</strong> {{username}}<br/>
+                    <strong>E-mail:</strong> <a href="mailto:support@example.com?subject=Your%20Password%20Request" style="color: black">
+                        {{email}}
+                    </a><br/>
+                </mj-text>
+                <mj-text>
+
+                </mj-text>
+            </mj-column>
+        </mj-section>
+    </mj-body>
+</mjml>

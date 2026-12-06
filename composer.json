@@ -1,0 +1,23 @@
+{
+    "name": "xsigns/webmodule-infrastructure",
+    "description": "Infrastructure layer Xsigns Webmodule",
+    "type": "library",
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "Xsigns\\Webmodule\\Infrastructure\\": "src/"
+        }
+    },
+    "require": {
+        "ext-curl": "*",
+        "respect/validation": "^2.4",
+        "spatie/mjml-php": "^1.2",
+        "twig/twig": "^3.21",
+        "lcobucci/jwt": "^5.6",
+        "symfony/process": "^6.4 || ^7.0",
+        "ext-ioncube-loader": "*",
+        "php": "^8.3",
+        "xsigns/webmodule-application": "4.0.4",
+        "php-di/php-di": "^7.0"
+    }
+}

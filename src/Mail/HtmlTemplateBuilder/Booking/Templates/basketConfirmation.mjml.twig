@@ -1,0 +1,147 @@
+{# am Anfang einmal sicherstellen, dass wir immer ein Array haben #}
+{% set passengers = basket.additionalPassengers|default([]) %}
+{% set priceDetails = basket.priceDetails|default([]) %}
+
+<mjml>
+    <mj-body>
+        <mj-section>
+            <mj-column>
+                <mj-wrapper background-color="#41719e" border="2px solid #41719e" padding="20px">
+                    <mj-text color="#ffffff" font-size="30px" font-weight="bold">Ihre Buchung</mj-text>
+                </mj-wrapper>
+            </mj-column>
+        </mj-section>
+
+        <mj-section border-radius="0px">
+            <mj-column>
+                <mj-text>
+                    <strong style="font-size: 15px">Sehr
+                        geehrte(r) {{ basket.salutation }} {{ basket.firstName }} {{ basket.name }}
+                        ,</strong> <br/> <br/>
+                    wir danken für Ihre Buchung, die wir am {{ createdAt }} von Ihnen für die Zeit
+                    vom {{ basket.arrivalDate }} bis zum {{ basket.departureDate }} im Objekt {{ property }} erhalten
+                    haben.
+                </mj-text>
+            </mj-column>
+        </mj-section>
+
+        <mj-hero>
+            <mj-spacer/>
+        </mj-hero>
+
+        <mj-section padding-top="8px" background-color="#41719e" border-radius="7px">
+            <mj-column>
+                <!-- Anschrift -->
+                <mj-text font-size="20px" color="white"><strong>Anschrift</strong></mj-text>
+                <mj-divider border-width="1px" border-color="white"/>
+                <mj-text color="white">
+                    <strong>{{ basket.company }}</strong> <br/>
+                    {{ basket.salutation }} {{ basket.title }} {{ basket.firstName }} {{ basket.name }} <br/>
+                    {{ basket.street }} <br/>
+                    {{ basket.zip }} {{ basket.city }} <br/>
+                    <strong>{{ basket.country }}</strong>
+                </mj-text>
+
+                <!-- Ihre Daten -->
+                <mj-text font-size="20px" color="white"><strong>Ihre Daten</strong></mj-text>
+                <mj-divider border-width="1px" border-color="white"/>
+                <mj-table color="white">
+                    <tr>
+                        <td style="padding: 5px;">Telefon</td>
+                        <td style="padding: 5px;">{{ basket.phone }}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px;">Mobile</td>
+                        <td style="padding: 5px;">{{ basket.mobile }}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px;">E-Mail</td>
+                        <td style="padding: 5px;">{{ basket.email }}</td>
+                    </tr>
+                </mj-table>
+
+                {% if passengers is not empty %}
+                    <mj-spacer height="15px"/>
+                    <!-- Mitreisende -->
+                    <mj-text font-size="20px" color="white"><strong>Mitreisende</strong></mj-text>
+                    <mj-divider border-width="1px" border-color="white"/>
+                    <mj-table color="white">
+                        <tr>
+                            <th style="padding: 5px; text-align: left;">Vorname</th>
+                            <th style="padding: 5px; text-align: left;">Name</th>
+                            <th style="padding: 5px; text-align: left;">Geburtsdatum</th>
+                        </tr>
+                        {% for passenger in passengers %}
+                            <tr>
+                                <td style="padding: 5px; text-align: left;">{{ passenger.firstname }}</td>
+                                <td style="padding: 5px; text-align: left;">{{ passenger.name }}</td>
+                                <td style="padding: 5px; text-align: left;">{{ passenger.birthday }}</td>
+                            </tr>
+                        {% endfor %}
+                    </mj-table>
+                {% endif %}
+
+                <mj-spacer height="15px"/>
+
+                <!-- Buchungsdaten -->
+                <mj-text font-size="20px" color="white"><strong>Buchungsdaten</strong></mj-text>
+                <mj-divider border-width="1px" border-color="white"/>
+                <mj-table color="white">
+                    <tr>
+                        <td style="padding: 5px;">Ferienwohnung</td>
+                        <td style="padding: 5px;">{{ property }}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px;">Erwachsene</td>
+                        <td style="padding: 5px;">{{ basket.adults }}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px;">Kinder/Kleinkinder</td>
+                        <td style="padding: 5px;">{{ basket.children }} / {{ basket.toddlers }}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px;">Zeitraum</td>
+                        <td style="padding: 5px;">{{ basket.period }}</td>
+                    </tr>
+                </mj-table>
+
+                {% if priceDetails is not empty %}
+                    <mj-spacer height="15px"/>
+                    <!-- Preisdaten -->
+                    <mj-text font-size="20px" color="white"><strong>Buchungspreis</strong></mj-text>
+                    <mj-divider border-width="1px" border-color="white"/>
+                    <mj-table color="white">
+                        {% for detail in priceDetails %}
+                            <tr>
+                                <td style="padding: 5px;">{{ detail.description }}</td>
+                                <td style="padding: 5px;">{{ detail.price }}</td>
+                            </tr>
+                        {% endfor %}
+                    </mj-table>
+                {% endif %}
+
+            </mj-column>
+        </mj-section>
+
+        <mj-section>
+            <mj-column>
+                <mj-text><strong>Ihre Nachricht</strong></mj-text>
+            </mj-column>
+        </mj-section>
+
+        <mj-hero>
+            <mj-divider border-width="3px" border-color="#0055A8"/>
+        </mj-hero>
+
+        <mj-section>
+            <mj-column>
+                <mj-wrapper background-color="#41719e" border="2px solid #41719e" padding="20px">
+                    <mj-text align="center" color="#ffffff" font-size="30px" font-weight="bold">
+                        Ihre Buchung
+                    </mj-text>
+                </mj-wrapper>
+            </mj-column>
+        </mj-section>
+
+    </mj-body>
+</mjml>

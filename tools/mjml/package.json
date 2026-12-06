@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "name": "xsigns-webmodule-mjml-runtime",
+  "version": "1.0.0",
+  "description": "Pinned MJML runtime for the Core booking mail renderer",
+  "dependencies": {
+    "mjml": "4.18.0"
+  }
+}
